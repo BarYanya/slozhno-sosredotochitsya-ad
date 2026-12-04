@@ -4,21 +4,43 @@
   color: var(--text-color);
   font-family: 'IBM Plex mono', monospace;
   font-size: 18px;
+  background-image: var(--cover-image);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+  padding: 60px 20px;
+}
+
+.content__section {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 20px;
+}
+
+.content__section-title {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
 
 
 .header {
   position: relative;
   display: grid;
   grid-template-rows: 1fr min-content min-content 1fr;
-
   align-items: center;
   min-height: 668px;
   height: 100vh;
   padding: 20px;
-  background-image: var(--cover-image);
-  background-position: center;
-  background-size: cover;
+
 }
 
 
@@ -36,7 +58,7 @@
   padding: 2px 13px;
   border: 1px solid transparent;
   background: transparent;
-  color: var(--accent-color);
+  color: var(--menu-color);
   font: inherit;
   font-size: 18px;
   cursor: pointer;
@@ -84,6 +106,7 @@
   top: 20px;
   right: 48px;
   color: var(--accent-color);
+  visibility: var(--rec-visibility);
 }
 
 .header__rec::after {
@@ -311,71 +334,107 @@
   line-height: 0.83;
   text-shadow: 4px 4px var(--title-shadow-color);
 }
+
+/* Планшеты и телефоны */
+
 @media (max-width: 1023px) {
   .content__cards {
     grid-template-columns: 1fr;
   }
+
+  .header__theme-menu {
+    position: absolute;
+    top: 190px;
+    right: 10px;
+    margin: 0;
+  }
+
+  .header__theme-menu-list {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+  }
 }
 
+/* Только телефоны */
 
-.tips {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+@media (max-width: 767px) {
+  .header {
+    min-height: 668px;
+    height: 100vh;
+    padding: 10px;
+  }
+
+  .header__theme-menu {
+    top: 70px;
+    right: 10px;
+  }
+
+  .header__rec {
+    top: 10px;
+    right: 38px;
+  }
+
+  .header__title {
+    font-size: 116px;
+    line-height: 0.83;
+  }
+
+  .header__description {
+    width: 100%;
+    max-width: 355px;
+  }
+
+  .content {
+    padding: 40px 10px;
+    gap: 50px;
+  }
+
+  .content__section {
+    grid-template-columns: 1fr;
+  }
+
+  .content__section-title {
+    margin-bottom: 0;
+  }
+
+  .gallery__list {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-template-areas:
+      "sunset"
+      "ice-cream"
+      "tape"
+      "books"
+      "street";
+    aspect-ratio: auto;
+    gap: 10px;
+  }
+
+  .gallery__image {
+    height: auto;
+  }
+
+  .decorated-zone::before {
+    top: 10px;
+    right: 10px;
+  }
+
+  .decorated-zone::after {
+    bottom: 10px;
+    left: 10px;
+  }
+
+  .footer {
+    min-height: 668px;
+    padding: 10px;
+  }
+
+  .footer__title {
+    font-size: 116px;
+  }
 }
 
-.tips__heading {
-  background-color: var(--accent-color);
-  color: var(--background-color);
-  font-size: 18px;
-  font-weight: 700;
-}
-
-.tips__list {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.tips__item {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.tips__title {
-  background-color: var(--accent-color);
-  color: var(--background-color);
-  font-size: 18px;
-  font-weight: 700;
-}
-
-.tips__text {
-  font-size: 18px;
-  line-height: 1.3;
-}
-
-
-.header__theme-menu-button {
-  color: var(--menu-color);
-}
-
-.header__rec {
-  visibility: var(--rec-visibility);
-}
-
-.content__section-title {
-  color: var(--section-title-color);
-}
-
-.header__description,
-.content__article-title,
-.content__card-title,
-.tips__heading,
-.tips__title,
-.gallery__title {
-  color: var(--highlight-text-color);
-}
 
 
 
